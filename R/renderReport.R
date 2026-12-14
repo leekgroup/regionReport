@@ -277,7 +277,11 @@ renderReport <- function(
         stopifnot(length(significantVar) == length(regions))
         stopifnot(is.logical(significantVar))
         hasSignificant <- any(significantVar)
-        if (!hasSignificant) warning("There are no statistically significant regions in this set.")
+        if (!hasSignificant) {
+            cli::cli_warn(
+                "There are no statistically significant regions in this set."
+            )
+        }
     }
 
     ## Template for pvalueVars
@@ -348,7 +352,12 @@ renderReport <- function(
             "knitrBootstrap::bootstrap_document", "BiocStyle::html_document"
         )
         if (!outputIsHTML) {
-            if (device == "png") warning("You might want to switch the 'device' argument from 'png' to 'pdf' for better quality plots.")
+            if (device == "png") {
+                cli::cli_warn(
+                    "You might want to switch the {.arg device} argument from
+                    {.val png} to {.val pdf} for better quality plots."
+                )
+            }
         }
 
         ## Check knitrBoostrap version

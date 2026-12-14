@@ -1,3 +1,34 @@
+# regionReport 1.48.1
+
+* This release version now has the same code as the development version
+1.49.2, with the changes listed below for versions 1.49.1 to 1.49.2.
+
+# regionReport 1.49.2
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* `regionReport` now uses `cli` and `rlang` for its error, warning, and other
+messages, following the tidyverse style, as done in `biocthis` for
+<https://github.com/lcolladotor/biocthis/issues/47>. Errors from
+`DESeq2Report()` now list the `intgroup` variables that are not in
+`colData(dds)`.
+
+# regionReport 1.49.1
+
+MINOR IMPROVEMENTS
+
+* Updated the GitHub Actions workflow with `biocthis::use_bioc_github_action()`
+from `biocthis` version 1.25.24, keeping the lines specific to `regionReport`.
+* Added the R-universe GitHub Actions workflow with
+`biocthis::use_bioc_runiverse_action()`. It runs the same build, check, and
+`BiocCheck` steps that R-universe runs for Bioconductor packages. The `README`
+now has two R-universe badges: one for the Bioconductor R-universe checks at
+<https://bioc.r-universe.dev/regionReport> and one for the results of this workflow.
+* The `URL` field of `DESCRIPTION` and `_pkgdown.yml` now include the URL of
+the documentation website, as `pkgdown::check_pkgdown()` requires. `BugReports`
+and the links to the Bioconductor support site now use the
+`https://support.bioconductor.org/tag/regionReport` format.
+
 # regionReport 1.23.2
 
 SIGNIFICANT USER-VISIBLE CHANGES

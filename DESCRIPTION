@@ -1,8 +1,8 @@
 Package: regionReport
 Type: Package
 Title: Generate HTML or PDF reports for a set of genomic regions or DESeq2/edgeR results
-Version: 1.48.0
-Date: 2025-07-22
+Version: 1.48.1
+Date: 2026-12-11
 Authors@R: c(person("Leonardo", "Collado-Torres", role = c("aut", "cre"), email
     = "lcolladotor@gmail.com", comment = c(ORCID = "0000-0003-2140-308X")),
     person(c("Andrew", "E."), "Jaffe", role = "aut",
@@ -15,8 +15,9 @@ Description: Generate HTML or PDF reports to explore a set of regions such as
     DESeq2 or edgeR results.
 License: Artistic-2.0
 LazyData: true
-URL: https://github.com/leekgroup/regionReport
-BugReports: https://support.bioconductor.org/t/regionReport/
+URL: https://github.com/leekgroup/regionReport,
+    https://leekgroup.github.io/regionReport/
+BugReports: https://support.bioconductor.org/tag/regionReport
 VignetteBuilder: knitr
 biocViews: DifferentialExpression, Sequencing, RNASeq, Software, Visualization,
     Transcription, Coverage, ReportWriting, DifferentialMethylation,
@@ -25,6 +26,7 @@ Depends:
     R(>= 3.2)
 Imports:
     BiocStyle (>= 2.5.19),
+    cli (>= 3.6.0),
     derfinder (>= 1.25.3),
     DEFormats,
     DESeq2,
@@ -35,6 +37,7 @@ Imports:
     knitrBootstrap (>= 0.9.0),
     methods,
     RefManageR,
+    rlang (>= 1.0.0),
     rmarkdown (>= 0.9.5),
     S4Vectors,
     SummarizedExperiment,

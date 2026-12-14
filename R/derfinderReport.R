@@ -348,7 +348,10 @@ derfinderReport <- function(
         fwer = "significantFWER"
     )
     if (significantVar == "fwer" & !fwerExist) {
-        warning("There are no FWER adjusted P-values, will use FDR adjusted p-values instead.")
+        cli::cli_warn(
+            "There are no FWER adjusted p-values, so FDR adjusted p-values
+            will be used instead."
+        )
         significantVar <- "significantQval"
     }
     pvalText <- switch(sigVar,
@@ -389,7 +392,12 @@ derfinderReport <- function(
             "knitrBootstrap::bootstrap_document", "BiocStyle::html_document"
         )
         if (!outputIsHTML) {
-            if (device == "png") warning("You might want to switch the 'device' argument from 'png' to 'pdf' for better quality plots.")
+            if (device == "png") {
+                cli::cli_warn(
+                    "You might want to switch the {.arg device} argument from
+                    {.val png} to {.val pdf} for better quality plots."
+                )
+            }
         }
 
         ## Check knitrBoostrap version

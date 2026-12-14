@@ -108,7 +108,12 @@ edgeReport <- function(
     ## Check inputs
     stopifnot(is(dge, "DGEList"))
     stopifnot(is(object, "DGEExact") | is(object, "DGELRT"))
-    if (is.null(object$table)) stop("Need to run exactTest or glmLRT first")
+    if (is.null(object$table)) {
+        cli::cli_abort(c(
+            "{.arg object} has no results table.",
+            "i" = "Run {.fn edgeR::exactTest} or {.fn edgeR::glmLRT} first."
+        ))
+    }
     stopifnot(nrow(dge$counts) == nrow(object$table))
     stopifnot(rownames(dge$counts) == rownames(object$table))
     stopifnot(all(c("PValue", "logCPM", "logFC") %in% colnames(object$table)))

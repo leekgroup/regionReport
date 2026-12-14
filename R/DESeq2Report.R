@@ -159,10 +159,18 @@ DESeq2Report <- function(
     ## Check inputs
     stopifnot(is(dds, "DESeqDataSet"))
     if (!"results" %in% mcols(mcols(dds))$type) {
-        stop("couldn't find results. you should first run DESeq()")
+        cli::cli_abort(c(
+            "Could not find the results in {.arg dds}.",
+            "i" = "Run {.fn DESeq2::DESeq} first."
+        ))
     }
     if (!all(intgroup %in% names(colData(dds)))) {
-        stop("all variables in 'intgroup' must be columns of colData")
+        cli::cli_abort(c(
+            "All variables in {.arg intgroup} must be columns of
+            {.code colData(dds)}.",
+            "x" = "{.val {setdiff(intgroup, names(colData(dds)))}} {?is/are}
+            not."
+        ))
     }
     if (is.null(res)) {
         ## Run results with default parameters
@@ -254,7 +262,12 @@ DESeq2Report <- function(
             "knitrBootstrap::bootstrap_document", "BiocStyle::html_document"
         )
         if (!outputIsHTML) {
-            if (device == "png") warning("You might want to switch the 'device' argument from 'png' to 'pdf' for better quality plots.")
+            if (device == "png") {
+                cli::cli_warn(
+                    "You might want to switch the {.arg device} argument from
+                    {.val png} to {.val pdf} for better quality plots."
+                )
+            }
         }
 
         ## Check knitrBoostrap version

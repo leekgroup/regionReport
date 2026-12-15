@@ -1,3 +1,10 @@
+# regionReport 1.49.3
+
+SIGNIFICANT USER-VISIBLE CHANGES
+
+* Added Nicholas J. Eagles (@Nick-Eagles) as a contributor (`ctb`). Nick
+helps maintain `regionReport`.
+
 # regionReport 1.49.2
 
 SIGNIFICANT USER-VISIBLE CHANGES
